@@ -1,0 +1,19 @@
+{
+    "signin": "Se connecter",
+    "subtitle": "Connectez-vous pour accéder à votre tableau de bord",
+    "customer": "Client",
+    "artisan": "Artisan",
+    "researcher": "Chercheur",
+    "email": "Adresse e-mail",
+    "instEmail": "E-mail institutionnel",
+    "phone": "Numéro de téléphone",
+    "password": "Mot de passe",
+    "rememberMe": "Se souvenir de moi",
+    "forgotPassword": "Mot de passe oublié ?",
+    "signInBtn": "Se connecter",
+    "signingIn": "Connexion en cours...",
+    "noAccount": "Pas de compte ?",
+    "signUp": "S'inscrire",
+    "orContinue": "Ou continuer par e-mail",
+    "secure": "Connexion sécurisée et cryptée"
+}

@@ -61,11 +61,11 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3 text-sm opacity-80">
                 <Phone className="w-4 h-4" />
-                <span dir="ltr">+213 21 XX XX XX</span>
+                <span dir="ltr">0661226917</span>
               </li>
               <li className="flex items-center gap-3 text-sm opacity-80">
                 <MapPin className="w-4 h-4" />
-                <span>الجزائر العاصمة، الجزائر</span>
+                <span>بسكرة، الجزائر</span>
               </li>
             </ul>
           </div>

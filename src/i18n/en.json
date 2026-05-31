@@ -1,0 +1,19 @@
+{
+    "signin": "Sign In",
+    "subtitle": "Sign in to access your dashboard",
+    "customer": "Customer",
+    "artisan": "Artisan",
+    "researcher": "Researcher",
+    "email": "Email Address",
+    "instEmail": "Institutional Email",
+    "phone": "Phone Number",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "signInBtn": "Sign In",
+    "signingIn": "Signing in...",
+    "noAccount": "Don't have an account?",
+    "signUp": "Sign Up",
+    "orContinue": "Or continue with email",
+    "secure": "Secure & encrypted connection"
+}

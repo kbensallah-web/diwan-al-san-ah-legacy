@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Search, Filter, Grid, SlidersHorizontal, Star, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,10 +6,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 import Layout from "@/components/Layout";
 import ProductCard from "@/components/ProductCard";
-import craftPottery from "@/assets/craft-pottery.jpg";
-import craftWeaving from "@/assets/craft-weaving.jpg";
-import craftCopper from "@/assets/craft-copper.jpg";
-import craftLeather from "@/assets/craft-leather.jpg";
+
+import craftPottery from "@/assets/craft-pottery.png";
+import craftWeaving from "@/assets/craft-weaving.png";
+import craftCopper from "@/assets/craft-copper.png";
+import craftLeather from "@/assets/craft-leather.png";
+import craftJewellery from "@/assets/craft-jewellery.png";
 
 const allProducts = [
   {
@@ -92,22 +94,43 @@ const allProducts = [
     category: "جلود",
     rating: 4.8,
   },
+  {
+    id: "9",
+    title: "عقد وطقم مجوهرات قبائلي",
+    price: 45000,
+    image: craftJewellery,
+    artisan: "نادية آيت ملول",
+    region: "تيزي وزو",
+    category: "مجوهرات",
+    rating: 5.0,
+  },
 ];
 
 const categories = ["الكل", "فخار", "نسيج", "نحاسيات", "جلود", "مجوهرات"];
+const wilayas = ["الكل", "تيزي وزو", "غرداية", "قسنطينة", "تلمسان", "الجلفة", "الجزائر العاصمة", "تمنراست"];
 
 const MarketplacePage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("الكل");
+  const [selectedWilaya, setSelectedWilaya] = useState("الكل");
   const [priceRange, setPriceRange] = useState([0, 50000]);
   const [sortBy, setSortBy] = useState("newest");
   const [showFilters, setShowFilters] = useState(false);
+  const [products, setProducts] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const filteredProducts = allProducts.filter((product) => {
+  useEffect(() => {
+    // Simply use the static data
+    setProducts(allProducts);
+    setIsLoading(false);
+  }, []);
+
+  const filteredProducts = products.filter((product) => {
     const matchesSearch = product.title.includes(searchQuery) || product.artisan.includes(searchQuery);
     const matchesCategory = selectedCategory === "الكل" || product.category === selectedCategory;
+    const matchesWilaya = selectedWilaya === "الكل" || product.region === selectedWilaya;
     const matchesPrice = product.price >= priceRange[0] && product.price <= priceRange[1];
-    return matchesSearch && matchesCategory && matchesPrice;
+    return matchesSearch && matchesCategory && matchesWilaya && matchesPrice;
   });
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
@@ -157,16 +180,30 @@ const MarketplacePage = () => {
                       <button
                         key={cat}
                         onClick={() => setSelectedCategory(cat)}
-                        className={`block w-full text-right px-3 py-2 rounded-lg transition-colors ${
-                          selectedCategory === cat
-                            ? "bg-primary text-primary-foreground"
-                            : "hover:bg-muted"
-                        }`}
+                        className={`block w-full text-right px-3 py-2 rounded-lg transition-colors ${selectedCategory === cat
+                          ? "bg-primary text-primary-foreground"
+                          : "hover:bg-muted"
+                          }`}
                       >
                         {cat}
                       </button>
                     ))}
                   </div>
+                </div>
+
+                {/* Wilayas */}
+                <div className="mb-6">
+                  <h4 className="font-medium mb-3">الولاية</h4>
+                  <Select value={selectedWilaya} onValueChange={setSelectedWilaya}>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="اختر الولاية..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {wilayas.map((w) => (
+                        <SelectItem key={w} value={w}>{w}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 {/* Price Range */}
@@ -191,6 +228,7 @@ const MarketplacePage = () => {
                   className="w-full"
                   onClick={() => {
                     setSelectedCategory("الكل");
+                    setSelectedWilaya("الكل");
                     setPriceRange([0, 50000]);
                   }}
                 >
